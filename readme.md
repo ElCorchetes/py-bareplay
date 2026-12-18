@@ -4,7 +4,7 @@
 
 # py-bareplay
 
-An open-source **Apple CarPlay receiver** built with Python and PyQt6 for PC, Linux, and Raspberry Pi — **no commercial dongle or physical MFi chip required**.
+An open-source **CarPlay receiver** built with Python and PyQt6 for PC, Linux, and Raspberry Pi — **no commercial dongle or physical MFi chip required**.
 
 [Features](#features) | [How it works](#how-it-works) | [Compatibility](#compatibility) | [Requirements and installation](#requirements-and-installation) | [Command-line options](#command-line-options) | [Remote control API](#remote-control-api)
 
@@ -103,8 +103,20 @@ In addition to `usbmuxd`, **NetworkManager** (`nmcli`), and **BlueZ**, Linux use
 
 ### 3. MFi identity (`carplay/offline-mfi/`)
 
-> [!NOTE]
-> The included `identity.pk8` and `certificate.p7b` are used for software MFi authentication. If these files are unavailable, the app generates a synthetic self-signed identity for development and local testing; **iOS will not accept it as a real CarPlay accessory without warnings**. A remote signing server can also be used with `--mfi-remote`.
+> [!IMPORTANT]
+> A valid accessory identity is needed for iOS to recognize the receiver as a CarPlay accessory. The files `identity.pk8` and `certificate.p7b` are **not included** in this repository. Place an authorized copy in `carplay/offline-mfi/`, or configure a remote signing server with `--mfi-remote`. Without a valid identity, the app can use a synthetic one for development, but iOS may reject it. These files contain a private key; do not publish or share them.
+
+You can obtain it, with proper permission, by extracting the `diplay` APK; you will find it in the `assets` folder. Note: Extracting it from there is not a requirement—you can obtain it from other sources.
+
+To configure a locally authorized identity:
+
+1. Obtain `identity.pk8` and `certificate.p7b` from a source that authorizes you to use them.
+2. Place both files in `carplay/offline-mfi/`.
+3. Start the app; it detects the files automatically. You can also specify their directory with `--mfi-dir`.
+
+## Acknowledgements and notices
+
+This project is based on [DiPlay](https://github.com/shihabal3amri/DiPlay). Preserve the applicable upstream license and attribution notices when distributing modifications. CarPlay and its icon belong to Apple Inc.; this project is not affiliated with or endorsed by Apple.
 
 ## Command-line options (`python main.py ...`)
 
