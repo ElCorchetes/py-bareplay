@@ -1,0 +1,15 @@
+cryptography>=42.0.0
+pycryptodome>=3.20.0
+av>=11.0.0
+numpy>=1.26.0
+zeroconf>=0.130.0
+PyQt6>=6.6.0
+sounddevice>=0.4.6
+pytest>=7.0.0
+pyusb>=1.2.1
+psutil>=5.9.0  # cross-platform network-interface listing (Windows hotspot address)
+zstandard>=0.22.0  # compresses old console logs (level 3)
+# Windows Mobile Hotspot (own AP, same role as nmcli on Linux).
+winrt-runtime>=4.0.0; sys_platform == "win32"
+winrt-Windows.Networking.NetworkOperators; sys_platform == "win32"
+winrt-Windows.Networking.Connectivity; sys_platform == "win32"
