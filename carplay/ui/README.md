@@ -1,17 +1,17 @@
 # `carplay/ui`
 
-Interfaz PyQt6. Todo el trabajo pesado (decodificación, conversión de color y
-criptografía) ocurre fuera del hilo de la GUI.
+PyQt6 interface. All heavy work (decoding, color conversion, and cryptography)
+happens outside the GUI thread.
 
-- `__init__.py`: reexporta `CarPlayWindow` y `VideoCanvas`.
-- `display_window.py`: ventana principal, `VideoCanvas`, captura táctil,
-  barra flotante autocontrolada y diálogo de ajustes.
-- `map_window.py`: segunda pantalla / cuadro de instrumentos (stream 111),
-  paletas día/noche y tarjeta de canción.
-- `frame_bridge.py`: convierte fotogramas AV a `QImage` en el hilo decodificador.
-- `layout.py`: geometría compartida (`fit_video_rect`, `fit_card_rect`).
-- `theme.py`: estilos de botón y flags de ventana compartidos.
-- `song_card.py`: control de la tarjeta de canción con expiración por generación.
-- `theme.py` y `song_card.py` no dependen del transporte.
+- `__init__.py`: re-exports `CarPlayWindow` and `VideoCanvas`.
+- `display_window.py`: main window, `VideoCanvas`, touch capture, floating
+  toolbar, and settings dialog.
+- `map_window.py`: secondary screen/dashboard (stream 111), day/night palettes,
+  and song card.
+- `frame_bridge.py`: converts AV frames to `QImage` in the decoder thread.
+- `layout.py`: shared geometry (`fit_video_rect`, `fit_card_rect`).
+- `theme.py`: shared button styles and window flags.
+- `song_card.py`: song card control with generation-based expiration.
+- `theme.py` and `song_card.py` do not depend on transport.
 
-Los ajustes se guardan en `data/` (ver `carplay/utils/paths.py`).
+Settings are stored in `data/` (see `carplay/utils/paths.py`).

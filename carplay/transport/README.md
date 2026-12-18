@@ -1,19 +1,20 @@
 # `carplay/transport`
 
-Enlaces físicos, red local y servicios del sistema operativo.
+Physical links, local networking, and operating system services.
 
-- `__init__.py`: reexporta las clases públicas de transporte Linux.
-- `linux_usb.py`: detección de iPhone por USB, `Vendor Request 0x52`, cambio a
-  la configuración NCM y cliente usbmuxd/cliente carkit.
-- `usbmux_v2.py`: implementación USBMUX v2 sobre el canal bulk USB (necesaria
-  cuando el iPhone ya está en modo CarPlay y usbmuxd clásico no lo ve).
-- `usb_monitor.py`: hilo de sondeo USB que emite estado y pide la sesión carkit.
-- `linux_wifi.py`: hotspot con `nmcli`, publicación Bonjour `_airplay._tcp`,
-  sonda `_carplay-ctrl._tcp`, canales 5 GHz y monitor de clientes.
-- `linux_bluetooth.py`: agente de emparejamiento BlueZ y servidor RFCOMM.
-- `windows_wifi.py`: hotspot móvil de Windows (WinRT), canal, BSSID e IP.
-- `windows_bluetooth.py`: RFCOMM sobre Winsock, emparejamiento y MAC local.
-- `windows_wireless.py`: argumentos y preparación del modo inalámbrico Windows.
-- `mpris_server.py`: `org.mpris.MediaPlayer2` en D-Bus (Linux).
-- `scan_pause.py`: pausa el escaneo Wi-Fi mientras hay streaming.
-- `ownership.py`: un solo transporte activo; un puente nuevo no puede relevarlo.
+- `__init__.py`: re-exports the public Linux transport classes.
+- `linux_usb.py`: iPhone USB detection, `Vendor Request 0x52`, switch to the
+  NCM configuration, and usbmuxd/carkit client handling.
+- `usbmux_v2.py`: USBMUX v2 implementation over the USB bulk channel (needed
+  when the iPhone is already in CarPlay mode and classic usbmuxd cannot see it).
+- `usb_monitor.py`: USB polling thread that reports status and requests the
+  carkit session.
+- `linux_wifi.py`: hotspot using `nmcli`, Bonjour `_airplay._tcp` publishing,
+  `_carplay-ctrl._tcp` probing, 5 GHz channels, and client monitoring.
+- `linux_bluetooth.py`: BlueZ pairing agent and RFCOMM server.
+- `windows_wifi.py`: Windows mobile hotspot (WinRT), channel, BSSID, and IP.
+- `windows_bluetooth.py`: Winsock RFCOMM, pairing, and local MAC address.
+- `windows_wireless.py`: arguments and preparation for Windows wireless mode.
+- `mpris_server.py`: `org.mpris.MediaPlayer2` over D-Bus (Linux).
+- `scan_pause.py`: pauses Wi-Fi scanning while streaming.
+- `ownership.py`: only one transport is active; a new bridge cannot replace it.

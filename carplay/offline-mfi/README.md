@@ -1,16 +1,16 @@
 # `carplay/offline-mfi`
 
-Esta carpeta puede contener la identidad MFi local que usa
-`LocalMfiAuthenticationClient` para la autenticación por software:
+This folder can contain the local MFi identity used by
+`LocalMfiAuthenticationClient` for software authentication:
 
-- `identity.pk8`: clave privada ECDSA P-256 en PKCS#8.
-- `certificate.p7b`: cadena de certificados PKCS#7.
+- `identity.pk8`: ECDSA P-256 private key in PKCS#8 format.
+- `certificate.p7b`: PKCS#7 certificate chain.
 
-Estos archivos no se incluyen en el repositorio. Usa únicamente una identidad
-que tengas autorización para utilizar y colócala en esta carpeta. Se carga
-automáticamente (`AUTO`) o mediante `--mfi-dir`. Sin esos archivos, la
-aplicación puede generar una identidad sintética para desarrollo, pero iOS
-puede rechazarla como accesorio CarPlay. También se admite un servidor de
-firma remoto con `--mfi-remote`.
+These files are not included in the repository. Use only an identity that you
+are authorized to use and place it in this folder. It is loaded automatically
+(`AUTO`) or through `--mfi-dir`. Without these files, the application can
+generate a synthetic identity for development, but iOS may reject it as a
+CarPlay accessory. A remote signing server is also supported through
+`--mfi-remote`.
 
-La clave privada identifica al accesorio: no la publiques ni la compartas.
+The private key identifies the accessory: do not publish or share it.

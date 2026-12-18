@@ -1,9 +1,9 @@
 # `assets`
 
-Recursos binarios que la aplicación carga en tiempo de ejecución.
+Binary resources that the application loads at runtime.
 
-- Esta carpeta contiene un único binario: la DLL de libusb para Windows, backend
-  de `pyusb`. Se busca aquí primero
-  (ver `_get_pyusb_backend` en `carplay/transport/linux_usb.py`).
+- This folder contains one binary: the libusb DLL for Windows, used as the
+  `pyusb` backend. It is searched here first
+  (see `_get_pyusb_backend` in `carplay/transport/linux_usb.py`).
 
-En Linux se usa el libusb del sistema, por lo que este archivo no interviene.
+On Linux, the system libusb is used, so this file is not involved.

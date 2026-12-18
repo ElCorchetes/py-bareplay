@@ -1,22 +1,22 @@
-# Paquete `carplay`
+# `carplay` package
 
-Núcleo del receptor. Cada subcarpeta es una capa del protocolo CarPlay y tiene
-su propio `README.md` con el detalle de sus archivos:
+Receiver core. Each subfolder is a CarPlay protocol layer and has its own
+`README.md` describing its files:
 
-| Carpeta | Responsabilidad |
+| Folder | Responsibility |
 | --- | --- |
-| `crypto/` | Criptografía: SRP-6a, Curve25519, Ed25519, ChaCha20-Poly1305, TLV8. |
-| `mfi/` | Autenticación MFi (local por software, remota o sintética). |
-| `iap2/` | Enlace iAP2, sesión CarPlay, metadatos y carátulas. |
-| `airplay/` | Servidor RTSP AirPlay 2, vídeo, audio, HID y plist `/info`. |
-| `transport/` | USB, Bluetooth, Wi-Fi/hotspot y MPRIS por plataforma. |
-| `ui/` | Ventanas PyQt6: pantalla principal, mapa/clúster y ajustes. |
-| `utils/` | Rutas de estado, JSON compartido, plataforma y redacción de secretos. |
-| `offline-mfi/` | Identidad MFi local (`identity.pk8` + `certificate.p7b`). |
+| `crypto/` | Cryptography: SRP-6a, Curve25519, Ed25519, ChaCha20-Poly1305, TLV8. |
+| `mfi/` | MFi authentication (software-local, remote, or synthetic). |
+| `iap2/` | iAP2 link, CarPlay session, metadata, and artwork. |
+| `airplay/` | AirPlay 2 RTSP server, video, audio, HID, and `/info` plist. |
+| `transport/` | Platform USB, Bluetooth, Wi-Fi/hotspot, and MPRIS links. |
+| `ui/` | PyQt6 windows: main screen, map/cluster, and settings. |
+| `utils/` | State paths, shared JSON, platform detection, and secret redaction. |
+| `offline-mfi/` | Local MFi identity (`identity.pk8` + `certificate.p7b`). |
 
-El punto de entrada de la aplicación (`main.py`) y las herramientas
-(`diagnostics.py`) viven fuera del paquete.
+The application entry point (`main.py`) and diagnostic tools
+(`diagnostics.py`) live outside the package.
 
-`__init__.py` declara la versión del paquete (`__version__`). La
-orquestación de las conexiones inalámbrica y cableada vive en
-`session_wiring.py`; `main.py` solo construye la UI y el servidor RTSP.
+`__init__.py` declares the package version (`__version__`). Wireless and wired
+connection orchestration lives in `session_wiring.py`; `main.py` only builds
+the UI and RTSP server.

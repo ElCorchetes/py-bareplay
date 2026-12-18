@@ -1,15 +1,15 @@
 # `carplay/iap2`
 
-Implementación del protocolo iAP2 (control del accesorio y sesión CarPlay).
+Implementation of the iAP2 protocol (accessory control and CarPlay session).
 
-- `__init__.py`: reexporta wire, mensajes, enlace y sesión.
-- `wire.py`: tramas de enlace `0xFF 0x5A`, suma de comprobación y CSM `0x40 0x40`.
-- `link_engine.py`: ventana deslizante, secuencias, ACK/EAK y retransmisiones.
-- `messages.py`: identificadores y constructores de mensajes
+- `__init__.py`: re-exports wire, messages, link, and session components.
+- `wire.py`: link frames `0xFF 0x5A`, checksums, and CSM `0x40 0x40`.
+- `link_engine.py`: sliding window, sequences, ACK/EAK, and retransmissions.
+- `messages.py`: message identifiers and constructors
   (Identification, MFi, CarPlayStartSession, Wi-Fi, Now Playing).
-- `session.py`: máquina de estados de la sesión; conecta iAP2 con MFi y AirPlay.
-- `now_playing.py`: metadatos de reproducción (título, artista, tiempo).
-- `artwork.py`: recepción por bloques de carátulas y `ArtworkStore` por sesión.
+- `session.py`: session state machine; connects iAP2 with MFi and AirPlay.
+- `now_playing.py`: playback metadata (title, artist, time).
+- `artwork.py`: block-based artwork reception and per-session `ArtworkStore`.
 
-`session.py` se usa tanto en modo cable como inalámbrico; el transporte se
-inyecta mediante `send_raw_func`.
+`session.py` is used in both wired and wireless modes; the transport is
+injected through `send_raw_func`.

@@ -1,13 +1,13 @@
 # `carplay/utils`
 
-Utilidades transversales, sin dependencias de protocolo.
+Cross-cutting utilities, without protocol dependencies.
 
-- `__init__.py`: reexporta helpers de plataforma y `start_daemon_timer`.
-- `paths.py`: única fuente de verdad para `data/` y `assets/`;
-  `CARPLAY_DATA_DIR` permite mover el estado.
-- `json_store.py`: lectura/escritura JSON tolerante a fallos usada por ajustes,
-  identidad y pairings.
-- `platform.py`: detección de sistema operativo, interfaces, IPv4/IPv6,
-  servicios Apple en Windows y disponibilidad de herramientas.
-- `redact.py`: enmascara identificadores y secretos en consola, UI e informes;
-  un único punto de salida para todo el texto emitido.
+- `__init__.py`: re-exports platform helpers and `start_daemon_timer`.
+- `paths.py`: single source of truth for `data/` and `assets/`;
+  `CARPLAY_DATA_DIR` allows the state directory to be moved.
+- `json_store.py`: fault-tolerant JSON read/write used by settings, identity,
+  and pairings.
+- `platform.py`: operating system and interface detection, IPv4/IPv6 handling,
+  Apple services on Windows, and tool availability.
+- `redact.py`: masks identifiers and secrets in the console, UI, and reports;
+  one output point for all emitted text.

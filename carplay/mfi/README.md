@@ -1,13 +1,15 @@
 # `carplay/mfi`
 
-Autenticación MFi: el iPhone pide un certificado y firma un desafío de 32 bytes.
+MFi authentication: the iPhone requests a certificate and signs a 32-byte
+challenge.
 
-- `__init__.py`: reexporta autenticadores y tipos MFi.
-- `authenticator.py`: interfaz `MfiAuthenticator` y tipo de certificado.
-- `local_mfi.py`: firma ECDSA P-256 en software con `identity.pk8` y
-  `certificate.p7b`; incluye generación sintética para pruebas.
-- `remote_mfi.py`: cliente HTTP para un servidor de firma externo.
-- `selection.py`: elige local, remoto o sintético y valida la configuración
-  (una selección explícita que falla es un error, nunca un respaldo silencioso).
+- `__init__.py`: re-exports authenticators and MFi types.
+- `authenticator.py`: `MfiAuthenticator` interface and certificate type.
+- `local_mfi.py`: software ECDSA P-256 signing with `identity.pk8` and
+  `certificate.p7b`; includes synthetic generation for testing.
+- `remote_mfi.py`: HTTP client for an external signing server.
+- `selection.py`: selects local, remote, or synthetic authentication and
+  validates the configuration (an explicit failed selection is an error,
+  never a silent fallback).
 
-La identidad real se carga desde `carplay/offline-mfi/` o `--mfi-dir`.
+The real identity is loaded from `carplay/offline-mfi/` or `--mfi-dir`.
